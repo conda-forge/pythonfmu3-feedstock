@@ -33,7 +33,9 @@ test:
     - pyfmi
     - numpy
   commands:
-    - pytest --pyargs pythonfmu3.tests -m "not doc"
+    # These tests read the examples/ folder of the source tree, which isn't installed, and
+    # one expects Python 3.12's __set_name__ error message; fixed upstream after 1.4.0.
+    - pytest --pyargs pythonfmu3.tests -m "not doc" -k "not (test_bouncing_ball_model_description_matches_the_old_style or test_declared_bouncing_ball_fmu_matches_the_old_one or test_migrated_bouncing_ball or test_migrated_fmu_runs_identically or already)"
   imports:
     - pythonfmu3
 
