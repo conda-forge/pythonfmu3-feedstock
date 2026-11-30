@@ -1,5 +1,5 @@
 {% set name = "pythonfmu3" %}
-{% set version = "1.3.0" %}
+{% set version = "1.4.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/StephenSmith25/{{ name }}/archive/v{{ version }}.tar.gz
-  sha256: 4b019ef4338d1db0973974e4ecd7d7be1759b947ccdd369097ab3f93bb1eb5d4
+  sha256: 85dd5041841e2b7207bc2e6c557f5e16fb81fdf7d1d72bd01b02aad05704064d
 
 build:
   number: 0
@@ -33,7 +33,9 @@ test:
     - pyfmi
     - numpy
   commands:
-    - pytest --pyargs pythonfmu3.tests -m "not doc"
+    # These tests read the examples/ folder of the source tree, which isn't installed, and
+    # one expects Python 3.12's __set_name__ error message; fixed upstream after 1.4.0.
+    - pytest --pyargs pythonfmu3.tests -m "not doc" -k "not (test_bouncing_ball_model_description_matches_the_old_style or test_declared_bouncing_ball_fmu_matches_the_old_one or test_migrated_bouncing_ball or test_migrated_fmu_runs_identically or already)"
   imports:
     - pythonfmu3
 
